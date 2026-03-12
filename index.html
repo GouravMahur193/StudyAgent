@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAI — Learn Anything, 6 Ways</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b14;
+  --surface: #0e1420;
+  --surface2: #141a28;
+  --surface3: #1a2235;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8edf5;
+  --muted: #6b7a99;
+  --accent: #4e7cff;
+  --accent2: #7c4eff;
+  --green: #2dd4a0;
+  --amber: #f5a623;
+  --pink: #ff4e8e;
+  --eli5: #2dd4a0;
+  --academic: #4e7cff;
+  --practical: #f5a623;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(78,124,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78,124,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.bg-glow1 {
+  position: fixed; top: -200px; left: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(78,124,255,0.08) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.bg-glow2 {
+  position: fixed; bottom: -200px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,78,255,0.07) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── LAYOUT ── */
+.container {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 48px 0 40px;
+  text-align: center;
+}
+.header-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(78,124,255,0.1); border: 1px solid rgba(78,124,255,0.2);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 20px;
+}
+.header-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.5));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+.header-title span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-sub {
+  font-size: 16px; color: var(--muted); font-weight: 300;
+  max-width: 480px; margin: 0 auto; line-height: 1.6;
+}
+
+/* ── CAPABILITY PILLS ── */
+.caps {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; margin-top: 24px;
+}
+.cap-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.cap-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── INPUT CARD ── */
+.input-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px; padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.input-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--muted); margin-bottom: 10px;
+}
+.input-wrap {
+  position: relative;
+}
+textarea {
+  width: 100%; background: var(--surface2);
+  border: 1px solid var(--border2); border-radius: 14px;
+  padding: 16px 18px; font-family: 'DM Sans', sans-serif;
+  font-size: 15px; color: var(--text); resize: none;
+  min-height: 120px; outline: none; transition: border-color .2s;
+  line-height: 1.6;
+}
+textarea:focus { border-color: var(--accent); }
+textarea::placeholder { color: var(--muted); }
+
+.input-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-top: 14px;
+  flex-wrap: wrap; gap: 12px;
+}
+.mode-tabs {
+  display: flex; gap: 6px;
+}
+.mode-tab {
+  padding: 6px 14px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.mode-tab.active {
+  background: rgba(78,124,255,0.15);
+  border-color: var(--accent); color: var(--accent);
+}
+.mode-tab:hover:not(.active) { border-color: var(--border2); color: var(--text); }
+
+.analyze-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: 12px;
+  padding: 12px 24px; font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: #fff;
+  cursor: pointer; transition: all .25s;
+  box-shadow: 0 8px 24px rgba(78,124,255,0.3);
+}
+.analyze-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(78,124,255,0.4); }
+.analyze-btn:active { transform: translateY(0); }
+.analyze-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-spinner {
+  width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite; display: none;
+}
+.analyze-btn.loading .btn-spinner { display: block; }
+.analyze-btn.loading .btn-text { opacity: .7; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESULTS ── */
+#results { display: none; }
+#results.show { display: block; animation: fadeUp .5s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px; margin-top: 32px;
+}
+.section-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+}
+.section-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+/* ── 3-PERSPECTIVE GRID ── */
+.perspectives-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-bottom: 8px;
+}
+@media(max-width: 700px) { .perspectives-grid { grid-template-columns: 1fr; } }
+
+.perspective-card {
+  background: var(--surface); border-radius: 16px;
+  border: 1px solid var(--border); overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.perspective-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+.pc-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.pc-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.pc-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+}
+.pc-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.pc-body {
+  padding: 16px 18px;
+  font-size: 14px; line-height: 1.7; color: var(--text);
+  min-height: 160px;
+}
+.pc-body.loading {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+}
+
+/* Card accent colors */
+.pc-eli5   { border-top: 2px solid var(--eli5); }
+.pc-academic { border-top: 2px solid var(--academic); }
+.pc-practical { border-top: 2px solid var(--practical); }
+.pc-eli5   .pc-icon { background: rgba(45,212,160,.12); }
+.pc-academic .pc-icon { background: rgba(78,124,255,.12); }
+.pc-practical .pc-icon { background: rgba(245,166,35,.12); }
+.pc-eli5   .pc-label { color: var(--eli5); }
+.pc-academic .pc-label { color: var(--academic); }
+.pc-practical .pc-label { color: var(--practical); }
+
+/* ── COMPRESSION CARDS ── */
+.compression-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media(max-width: 600px) { .compression-grid { grid-template-columns: 1fr; } }
+
+.comp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; overflow: hidden;
+}
+.comp-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--muted); text-transform: uppercase;
+  letter-spacing: .08em; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Summary */
+.summary-text {
+  font-size: 20px; font-weight: 300; line-height: 1.5;
+  color: var(--text); font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+
+/* Key points */
+.key-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.key-point {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 14px; line-height: 1.6;
+}
+.kp-num {
+  flex-shrink: 0; width: 22px; height: 22px;
+  border-radius: 6px; background: rgba(78,124,255,.15);
+  border: 1px solid rgba(78,124,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  margin-top: 1px;
+}
+
+/* Exam questions */
+.exam-questions { display: flex; flex-direction: column; gap: 12px; }
+.exam-q {
+  background: var(--surface2); border-radius: 10px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.6;
+  border-left: 3px solid var(--pink);
+  cursor: pointer; transition: background .2s;
+  position: relative;
+}
+.exam-q:hover { background: var(--surface3); }
+.exam-q-num {
+  font-size: 10px; font-weight: 700; color: var(--pink);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+.exam-ans {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: none;
+  line-height: 1.6;
+}
+.exam-q.open .exam-ans { display: block; }
+.exam-q.open { background: var(--surface3); }
+
+/* Mind map */
+.mindmap { font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.9; }
+.mm-root { color: var(--accent); font-weight: 600; font-size: 15px; }
+.mm-branch { color: var(--text); margin-left: 20px; }
+.mm-branch::before { content: '├─ '; color: var(--muted); }
+.mm-branch:last-child::before { content: '└─ '; color: var(--muted); }
+.mm-leaf { color: var(--muted); margin-left: 44px; font-size: 12px; }
+.mm-leaf::before { content: '· '; }
+
+/* ── LOADING SKELETON ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px; height: 14px; margin-bottom: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ── COPY BUTTON ── */
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid var(--border2);
+  border-radius: 6px; padding: 4px 10px;
+  font-size: 11px; color: var(--muted); cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all .2s;
+  margin-left: auto;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 40px 0 20px;
+  font-size: 12px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow1"></div>
+<div class="bg-glow2"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">⚡ Powered by Claude AI</div>
+    <div class="header-title">Understand <span>Anything</span><br>6 Different Ways</div>
+    <div class="header-sub">Paste any topic or notes — get instant multi-angle explanations, key points, exam questions and a mind map.</div>
+    <div class="caps">
+      <div class="cap-pill"><div class="cap-dot" style="background:var(--eli5)"></div>Simple Explanation</div>
+      <div class="cap-pill"><div class="cap-dot" style="background:var(--academic)"></div>Academic View</div>
+      <div class="cap-pill"><div class="cap-dot" style="background:var(--practical)"></div>Real World Application</div>
+      <div class="cap-pill"><div class="cap-dot" style="background:var(--pink)"></div>Exam Questions</div>
+      <div class="cap-pill"><div class="cap-dot" style="background:var(--accent2)"></div>Mind Map</div>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-card">
+    <div class="input-label">Enter your topic or paste notes</div>
+    <textarea id="topic-input" placeholder="e.g. 'Porter's Five Forces', 'Supply chain management', or paste your entire lecture notes here..."></textarea>
+    <div class="input-footer">
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="setMode('topic',this)">Topic / Term</button>
+        <button class="mode-tab" onclick="setMode('notes',this)">Lecture Notes</button>
+      </div>
+      <button class="analyze-btn" id="analyze-btn" onclick="analyze()">
+        <div class="btn-spinner"></div>
+        <span class="btn-text">✦ Analyze</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- 3 PERSPECTIVES -->
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,255,255,.05)">🔭</div>
+      <div>
+        <div class="section-title">3 Ways to Understand It</div>
+        <div class="section-sub">Same concept, three completely different lenses</div>
+      </div>
+    </div>
+
+    <div class="perspectives-grid">
+      <div class="perspective-card pc-eli5">
+        <div class="pc-header">
+          <div class="pc-icon">🧒</div>
+          <div>
+            <div class="pc-label">Simple (ELI5)</div>
+            <div class="pc-desc">Explain like I'm 12</div>
+          </div>
+        </div>
+        <div class="pc-body" id="eli5-body">
+          <div class="skeleton" style="width:90%"></div>
+          <div class="skeleton" style="width:75%"></div>
+          <div class="skeleton" style="width:85%"></div>
+          <div class="skeleton" style="width:60%"></div>
+        </div>
+      </div>
+      <div class="perspective-card pc-academic">
+        <div class="pc-header">
+          <div class="pc-icon">🎓</div>
+          <div>
+            <div class="pc-label">Academic</div>
+            <div class="pc-desc">Textbook-level depth</div>
+          </div>
+        </div>
+        <div class="pc-body" id="academic-body">
+          <div class="skeleton" style="width:90%"></div>
+          <div class="skeleton" style="width:75%"></div>
+          <div class="skeleton" style="width:85%"></div>
+          <div class="skeleton" style="width:60%"></div>
+        </div>
+      </div>
+      <div class="perspective-card pc-practical">
+        <div class="pc-header">
+          <div class="pc-icon">🏢</div>
+          <div>
+            <div class="pc-label">Real World</div>
+            <div class="pc-desc">How it works in business</div>
+          </div>
+        </div>
+        <div class="pc-body" id="practical-body">
+          <div class="skeleton" style="width:90%"></div>
+          <div class="skeleton" style="width:75%"></div>
+          <div class="skeleton" style="width:85%"></div>
+          <div class="skeleton" style="width:60%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMART COMPRESSION -->
+    <div class="section-header" style="margin-top:40px">
+      <div class="section-icon" style="background:rgba(255,255,255,.05)">📦</div>
+      <div>
+        <div class="section-title">Smart Compression</div>
+        <div class="section-sub">Everything you need, nothing you don't</div>
+      </div>
+    </div>
+
+    <div class="compression-grid">
+
+      <!-- 1-line summary -->
+      <div class="comp-card" style="grid-column: 1 / -1; border-top: 2px solid var(--accent)">
+        <div class="comp-card-title">
+          ⚡ One-Line Summary
+          <button class="copy-btn" onclick="copyText('summary-text')">Copy</button>
+        </div>
+        <div class="summary-text" id="summary-text">
+          <div class="skeleton" style="width:80%;height:20px"></div>
+        </div>
+      </div>
+
+      <!-- Key points -->
+      <div class="comp-card" style="border-top: 2px solid var(--accent2)">
+        <div class="comp-card-title">
+          🎯 5 Key Points
+          <button class="copy-btn" onclick="copyText('key-points')">Copy</button>
+        </div>
+        <ul class="key-points" id="key-points">
+          ${[1,2,3,4,5].map(i=>`<li class="key-point"><div class="skeleton" style="width:100%;height:14px;flex:1"></div></li>`).join('')}
+        </ul>
+      </div>
+
+      <!-- Exam questions -->
+      <div class="comp-card" style="border-top: 2px solid var(--pink)">
+        <div class="comp-card-title">❓ 3 Exam Questions</div>
+        <div class="exam-questions" id="exam-questions">
+          ${[1,2,3].map(i=>`<div class="skeleton" style="height:50px"></div>`).join('')}
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:10px">👆 Click any question to reveal a model answer</div>
+      </div>
+
+    </div>
+
+    <!-- MIND MAP -->
+    <div class="section-header" style="margin-top:32px">
+      <div class="section-icon" style="background:rgba(255,255,255,.05)">🗺️</div>
+      <div>
+        <div class="section-title">Mind Map Outline</div>
+        <div class="section-sub">Visual hierarchy of the concept</div>
+      </div>
+    </div>
+    <div class="comp-card" style="border-top: 2px solid var(--green)">
+      <div class="comp-card-title">
+        🌳 Structure
+        <button class="copy-btn" onclick="copyText('mindmap')">Copy</button>
+      </div>
+      <div class="mindmap" id="mindmap">
+        <div class="skeleton" style="width:40%"></div>
+        <div class="skeleton" style="width:60%;margin-left:20px;margin-top:8px"></div>
+        <div class="skeleton" style="width:50%;margin-left:20px;margin-top:4px"></div>
+        <div class="skeleton" style="width:55%;margin-left:44px;margin-top:4px"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Built with ⚡ Claude AI · StudyAI</div>
+</div>
+
+<script>
+let currentMode = 'topic';
+
+function setMode(mode, el) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const ta = document.getElementById('topic-input');
+  ta.placeholder = mode === 'topic'
+    ? "e.g. 'Porter's Five Forces', 'Working Capital Management', 'Consumer Behaviour'..."
+    : "Paste your lecture notes, textbook paragraph, or any study material here...";
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const btn = el.parentElement.querySelector('.copy-btn');
+    if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000); }
+  });
+}
+
+function toggleExamQ(el) {
+  el.classList.toggle('open');
+}
+
+async function callClaude(prompt) {
+  var GROQ_KEY = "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";
+  var url = "https://api.groq.com/openai/v1/chat/completions";
+  var text = (typeof prompt === "string") ? prompt : (Array.isArray(prompt) ? prompt.map(function(m){ return typeof m.content === "string" ? m.content : ""; }).join(" ") : "");
+  var resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + GROQ_KEY },
+    body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages: [{ role: "user", content: text }], max_tokens: 2000, temperature: 0.7 })
+  });
+  var data = await resp.json();
+  if (data.error) throw new Error(data.error.message);
+  return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+}
+
+function setSkeleton(id) {
+  // already set in HTML
+}
+
+function setContent(id, html) {
+  document.getElementById(id).innerHTML = html;
+}
+
+async function analyze() {
+  const input = document.getElementById('topic-input').value.trim();
+  if (!input) {
+    document.getElementById('topic-input').style.borderColor = 'var(--pink)';
+    setTimeout(() => document.getElementById('topic-input').style.borderColor = '', 1500);
+    return;
+  }
+
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.querySelector('.btn-text').textContent = 'Analyzing...';
+
+  // Show results section with skeletons
+  const results = document.getElementById('results');
+  results.classList.add('show');
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const isNotes = currentMode === 'notes';
+  const topicLabel = isNotes ? 'the following study material' : `the topic: "${input}"`;
+
+  try {
+    // Sequential calls to avoid rate limiting
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    btn.querySelector('.btn-text').textContent = '1/6 Simple explanation...';
+    const eli5 = await callClaude(`Explain ${topicLabel} in simple, friendly language a 12-year-old could understand. Use a fun analogy or real-life example. Keep it to 3-4 short paragraphs. No jargon. ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+    setContent('eli5-body', eli5.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+    await delay(500);
+
+    btn.querySelector('.btn-text').textContent = '2/6 Academic view...';
+    const academic = await callClaude(`Give a comprehensive academic explanation of ${topicLabel}. Include key theoretical frameworks, definitions, and scholarly context. Write like a textbook. 3-4 paragraphs. ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+    setContent('academic-body', academic.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+    await delay(500);
+
+    btn.querySelector('.btn-text').textContent = '3/6 Real world...';
+    const practical = await callClaude(`Explain how ${topicLabel} works in the real business world. Give 2-3 concrete company examples. 3-4 paragraphs. ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+    setContent('practical-body', practical.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+    await delay(500);
+
+    btn.querySelector('.btn-text').textContent = '4/6 Key points...';
+    const compression = await callClaude(`For ${topicLabel}, provide:\n1. A single punchy sentence (under 20 words). Label it SUMMARY:\n2. Exactly 5 key points. Label each POINT1:, POINT2:, POINT3:, POINT4:, POINT5: ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+    await delay(500);
+
+    btn.querySelector('.btn-text').textContent = '5/6 Exam questions...';
+    const examRaw = await callClaude(`Generate exactly 3 exam questions about ${topicLabel} with model answers.\nFormat:\nQ1: [question]\nA1: [answer]\nQ2: [question]\nA2: [answer]\nQ3: [question]\nA3: [answer] ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+    await delay(500);
+
+    btn.querySelector('.btn-text').textContent = '6/6 Mind map...';
+    const mindmapRaw = await callClaude(`Create a mind map for ${topicLabel}.\nFormat:\nROOT: [Topic]\nBRANCH: [category]\nLEAF: [point]\nLEAF: [point]\nBRANCH: [category]\nLEAF: [point]\nLEAF: [point]\nBRANCH: [category]\nLEAF: [point]\nLEAF: [point]\nBRANCH: [category]\nLEAF: [point]\nLEAF: [point] ${isNotes ? `\n\nMaterial:\n${input}` : ''}`);
+
+        // ── Render ELI5 ──
+    setContent('eli5-body', eli5.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+
+    // ── Render Academic ──
+    setContent('academic-body', academic.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+
+    // ── Render Practical ──
+    setContent('practical-body', practical.split('\n').filter(l=>l.trim()).map(p => `<p style="margin-bottom:10px">${p}</p>`).join(''));
+
+    // ── Render Summary + Key Points ──
+    const summaryMatch = compression.match(/SUMMARY:\s*(.+)/i);
+    const summary = summaryMatch ? summaryMatch[1].trim() : compression.split('\n')[0];
+    setContent('summary-text', `"${summary}"`);
+
+    const points = [];
+    for (let i = 1; i <= 5; i++) {
+      const m = compression.match(new RegExp(`POINT${i}:\\s*(.+)`, 'i'));
+      if (m) points.push(m[1].trim());
+    }
+    if (points.length === 0) {
+      // fallback: extract numbered lines
+      compression.split('\n').filter(l => /^\d\./.test(l.trim())).slice(0,5).forEach(l => points.push(l.replace(/^\d\.\s*/,'')));
+    }
+    setContent('key-points', points.map((p,i) => `
+      <li class="key-point">
+        <div class="kp-num">${i+1}</div>
+        <span>${p}</span>
+      </li>`).join(''));
+
+    // ── Render Exam Questions ──
+    const qMatches = [...examRaw.matchAll(/Q(\d):\s*(.+?)(?=\nA\d:|$)/gs)];
+    const aMatches = [...examRaw.matchAll(/A(\d):\s*(.+?)(?=\nQ\d:|$)/gs)];
+    const examHtml = qMatches.map((qm, i) => {
+      const ans = aMatches[i] ? aMatches[i][2].trim() : '';
+      return `<div class="exam-q" onclick="this.classList.toggle('open')">
+        <div class="exam-q-num">Question ${i+1}</div>
+        <div>${qm[2].trim()}</div>
+        ${ans ? `<div class="exam-ans">💡 <strong>Model Answer:</strong> ${ans}</div>` : ''}
+      </div>`;
+    }).join('');
+    setContent('exam-questions', examHtml || '<div style="color:var(--muted);font-size:13px">Could not parse questions</div>');
+
+    // ── Render Mind Map ──
+    const mmLines = mindmapRaw.split('\n').map(l => l.trim()).filter(Boolean);
+    let mmHtml = '';
+    mmLines.forEach(line => {
+      if (line.startsWith('ROOT:')) {
+        mmHtml += `<div class="mm-root">◆ ${line.replace('ROOT:','').trim()}</div>`;
+      } else if (line.startsWith('BRANCH:')) {
+        mmHtml += `<div class="mm-branch">${line.replace('BRANCH:','').trim()}</div>`;
+      } else if (line.startsWith('LEAF:')) {
+        mmHtml += `<div class="mm-leaf">${line.replace('LEAF:','').trim()}</div>`;
+      }
+    });
+    setContent('mindmap', mmHtml || `<pre style="color:var(--muted);font-size:12px">${mindmapRaw}</pre>`);
+
+  } catch(err) {
+    console.error(err);
+    ['eli5-body','academic-body','practical-body'].forEach(id => {
+      setContent(id, `<div style="color:var(--muted);font-size:13px">⚠️ Error loading. Please try again.</div>`);
+    });
+  }
+
+  btn.disabled = false;
+  btn.classList.remove('loading');
+  btn.querySelector('.btn-text').textContent = '✦ Analyze Again';
+}
+
+// Allow Ctrl+Enter to submit
+document.getElementById('topic-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) analyze();
+});
+</script>
+</body>
+</html>
